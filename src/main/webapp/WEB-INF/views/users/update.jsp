@@ -21,6 +21,8 @@
 	
 	input { width : 100%; }
 	input[type=submit] { width : 100px; }	
+	
+	input[readonly] { background : #e0e0e0; }
 </style>
 </head>
 <body>
@@ -29,12 +31,20 @@
 		<form action="/Users/Update" method="POST">
 			<table>
 				<tr>
-					<td>유저 아이디</td>
+					<td>유저 아이디(6~12)</td>
 					<td><input type="text" name="userid" value="${user.userid}" readonly/></td>
 				</tr>
 				<tr>
-					<td>비밀번호</td>
-					<td><input type="text" name="passwd" value="${user.passwd}"/></td>
+					<td>이전 비밀번호</td>
+					<td><input type="password"  id="pwd1"/></td>
+				</tr>
+				<tr>
+					<td>새 비밀번호</td>
+					<td><input type="password" name="passwd" id="pwd2"/></td>
+				</tr>
+				<tr>
+					<td>새 비밀번호 확인</td>
+					<td><input type="password" id="pwd3"/></td>
 				</tr>
 				<tr>
 					<td>유저이름</td>
@@ -43,6 +53,14 @@
 				<tr>
 					<td>이메일</td>
 					<td><input type="text" name="email" value="${user.email}"/></td>
+				</tr>
+				<tr>
+					<td>포인트</td>
+					<td><input type="text" value="${user.upoint}" readonly/></td>
+				</tr>
+				<tr>
+					<td>가입 날짜</td>
+					<td><input type="text" value="${user.indate}" readonly/></td>
 				</tr>
 				<tr>
 					<td colspan="2">
@@ -58,30 +76,72 @@
 		
 		formEl.addEventListener('submit', function(e) {
 		//	alert('ok')
-			const inputEl1 = document.querySelector('[name="menu_id"]')
-			if(inputEl1.value.trim() == '') {
-				alert("메뉴아이디가 입력 되지 않았습니다")
-				e.stopPropagation(); // 이벤트 버블링 방지
-				e.preventDefault();  // 이벤트 취소
-				inputEl1.focus();
-				return false;
-			}
-		
-			const inputEl2 = document.querySelector('[name="menu_name"]')
+			
+		// 이전 비번
+			const inputEl2 = document.querySelector('#pwd1')
 			if(inputEl2.value.trim() == '') {
-				alert("메뉴이름 입력 되지 않았습니다")
+				alert("이전 비밀번호가 입력 되지 않았습니다")
 				e.stopPropagation();
 				e.preventDefault();
 				inputEl2.focus();
 				return false;
 			}
+		
+			// db 의 이전비번${suer.passwd}과 입력한 이전암호가 일치하는지 체크
+			if( '${user.passwd}' != inputEL2.value ) {
+				alert("이전 비밀번호가 틀립니다")
+				e.stopPropagation();
+				e.preventDefault();
+				inputEl2.focus();
+				return false;
+			} // `\${  }` : 자바스크립트 템플릿 문장이 이상발생 : jsp
 			
-			const inputEl3 = document.querySelector('[name="menu_seq"]')
+			// 새 비번
+			const inputEl3 = document.querySelector('#pwd2')
 			if(inputEl3.value.trim() == '') {
-				alert("메뉴순서가 입력 되지 않았습니다")
+				alert("이전 비밀번호가 입력 되지 않았습니다")
 				e.stopPropagation();
 				e.preventDefault();
 				inputEl3.focus();
+				return false;
+			}
+			
+			// 새 비번확인
+			const inputEl4 = document.querySelector('#pwd3')
+			if(inputEl4.value.trim() == '') {
+				alert("새 비밀번호확인이 입력 되지 않았습니다")
+				e.stopPropagation();
+				e.preventDefault();
+				inputEl4.focus();
+				return false;
+			}
+			
+			// 비번 == 비번확인
+			if( inputEl3.value != inputEl4.value ) {
+				alert("암호가 일치 하지 않습니다")
+				e.stopPropagation();
+				e.preventDefault();
+				inputEl4.focus();
+				return false;
+			}
+			
+			// 유저 이름
+			const inputEl5 = document.querySelector('[name="username"]')
+			if(inputEl5.value.trim() == '') {
+				alert("유저 이름이 입력 되지 않았습니다")
+				e.stopPropagation();
+				e.preventDefault();
+				inputEl5.focus();
+				return false;
+			}
+			
+			// 이메일
+			const inputEl6 = document.querySelector('[name="email"]')
+			if(inputEl6.value.trim() == '') {
+				alert("이메일이 입력 되지 않았습니다")
+				e.stopPropagation();
+				e.preventDefault();
+				inputEl6.focus();
 				return false;
 			}
 		})

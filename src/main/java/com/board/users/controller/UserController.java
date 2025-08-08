@@ -51,6 +51,7 @@ public class UserController {
 	public String getUpdateUser(@RequestParam("userid") String userid,
 								Model model) {
 		UserDTO user = userMapper.getUser(userid);
+		System.out.println("3:" + userid);
 		model.addAttribute("user",user);
 		return "users/update";
 	}
@@ -62,10 +63,6 @@ public class UserController {
 		return "redirect:/Users/List";
 	}
 	
-	@RequestMapping("/Check")
-	public String check() {
-		return "/users/checkDelete";
-	}
 	
 	
 	
