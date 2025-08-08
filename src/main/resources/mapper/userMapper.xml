@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.board.menus.mapper.UserMapper">  
- 	<select id="getUserList" resultType="com.board.menus.domain.UserDTO">
- 		SELECT USERID, PASSWD, USERNAME, EMAIL, UPOINT, INDATE
+<mapper namespace="com.board.users.mapper.UserMapper">  
+ 	<select id="getUserList" resultType="com.board.users.domain.UserDTO">
+ 		SELECT USERID, PASSWD, USERNAME, EMAIL, UPOINT, TO_CHAR(INDATE, 'YYYY-MM-DD DY') INDATE
  		FROM TUSER
  	</select>
 
 	<insert id="insertUser">
-		INSERT INTO TUSER(USERID, PASSWD, USERNAME, EMAIL, UPOINT, INDATE)
-		VALUES(#{userid},#{passwd},#{username},#{email},#{upoint},#{indate})
+		INSERT INTO TUSER(USERID, PASSWD, USERNAME, EMAIL)
+		VALUES(#{userid},#{passwd},#{username},#{email})
 	</insert>
  		
  	<delete id="deleteUser">

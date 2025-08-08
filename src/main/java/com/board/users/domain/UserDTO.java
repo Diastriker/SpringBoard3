@@ -1,4 +1,4 @@
-package com.board.menus.domain;
+package com.board.users.domain;
 
 public class UserDTO {
 	private String userid;

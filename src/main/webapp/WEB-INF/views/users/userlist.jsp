@@ -32,6 +32,33 @@
 	}
 	*/
 	
+	.overlay {
+	 position: fixed;
+	 top: 0;
+	 left: 0;
+	 width: 100%;
+	 height: 100%;
+	 background: rgba(0, 0, 0, 0.5); /* 회색 배경 */
+	 display: flex;
+	 justify-content: center;
+	 align-items: center;
+	 z-index: 100;
+}
+
+/* 모달 창 */
+	.modal {
+	  background: white;
+	  padding: 20px;
+	  border-radius: 8px;
+	  text-align: center;
+	  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+	}
+	
+	button {
+	  margin: 10px;
+	  padding: 8px 16px;
+	}
+	
 </style>
 
 </head>
@@ -54,7 +81,6 @@
 			<tr>
 				<td colspan="8">
 					<a href="/Users/WriteForm">새 유저 추가</a>
-					<a href="/Users/WriteForm2?menu_name=${menu_name}">새 유저 추가2</a>
 				</td>
 			</tr>
 			
@@ -68,12 +94,49 @@
 				<td>${ user.upoint }</td> 
 				<td>${ user.indate }</td>  
 
-				<td><a href="/Users/Delete?userid=${ user.userid }">삭제</a></td>
+				<td><a href="/Users/Delete?userid=${ user.userid }" id="delete">삭제</a></td>
 				<td><a href="/Users/UpdateForm?userid=${ user.userid }" >수정</a></td>
 			</tr>
 			</c:forEach>
 		</table>
 	</main>
-	
+		<script>
+			const delBtn = document.getElementById('delete')
+			delBtn.addEventListener('click', function() {
+				
+				const overlay = document.createElement('div');
+				overlay.className= "overlay";
+				
+				const modal = document.createElement('div');
+				modal.className = "modal";
+				
+				const message = document.createElement('p')
+				message.innerHTML = "정말로 삭제 하시겠습니까?";
+				
+				const check = document.createElement('button')
+				check.innerHTML = "확인";
+				check.addEventListener('click', function() {
+					alert("삭제성공")
+					document.body.removeChild(overlay);
+				})
+				
+				const cancel = document.createElement('button')
+				cancel.innerHTML = "취소";
+				cancel.addEventListener('click', function() {
+					document.body.removeChild(overlay);
+				})
+				
+				document.body.appendChild(overlay);
+				overlay.appendChild(modal);
+				modal.appendChild(message);
+				modal.appendChild(check);
+				modal.appendChild(cancel);
+			})
+		</script>
 </body>
 </html>
+
+
+
+
+

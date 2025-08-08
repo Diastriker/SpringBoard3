@@ -1,4 +1,4 @@
-package com.board.menus.controller;
+package com.board.users.controller;
 
 import java.util.List;
 
@@ -8,36 +8,38 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import com.board.menus.domain.UserDTO;
-import com.board.menus.mapper.UserMapper;
+import com.board.users.domain.UserDTO;
+import com.board.users.mapper.UserMapper;
 
 
 @Controller
+@RequestMapping("/Users") // 전체를 mapping에 적용
 public class UserController {
 	@Autowired
 	private UserMapper userMapper;
-	@RequestMapping("/Users/List")
+	@RequestMapping("/List")
 	public String userlist(Model model) {
 		
 		List<UserDTO> userList = userMapper.getUserList();
 		System.out.println(userList);
+		
 		model.addAttribute("userList",userList);
 		return "users/userlist";
 	}
 	
-	@RequestMapping("/Users/WriteForm")
+	@RequestMapping("/WriteForm")
 	public String writeForm() {
 		return "users/write";
 	}
 	
-	@RequestMapping("/Users/Write")
+	@RequestMapping("/Write")
 	public String write(UserDTO userDTO) {
 		userMapper.insertUser(userDTO);
 		System.out.println(userDTO);
 		return "redirect:/Users/List";
 	}
 	
-	@RequestMapping("/Users/Delete")
+	@RequestMapping("/Delete")
 	public String delete( @RequestParam("userid") String userid ) {
 		System.out.println(userid);
 		
@@ -45,7 +47,7 @@ public class UserController {
 		return"redirect:/Users/List";
 	}
 	
-	@RequestMapping("/Users/UpdateForm")
+	@RequestMapping("/UpdateForm")
 	public String getUpdateUser(@RequestParam("userid") String userid,
 								Model model) {
 		UserDTO user = userMapper.getUser(userid);
@@ -53,14 +55,14 @@ public class UserController {
 		return "users/update";
 	}
 	
-	@RequestMapping("/Users/Update")
+	@RequestMapping("/Update")
 	public String update(UserDTO userDTO) {
 		userMapper.updateUser(userDTO);
 		
 		return "redirect:/Users/List";
 	}
 	
-	@RequestMapping("/Users/Check")
+	@RequestMapping("/Check")
 	public String check() {
 		return "/users/checkDelete";
 	}

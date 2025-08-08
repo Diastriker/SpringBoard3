@@ -7,7 +7,7 @@
 <title>CheckDelete</title>
 <style>
     /* 배경 오버레이 (회색 투명 배경) */
-    .modal-overlay {
+    .overlay {
       position: fixed;
       top: 0;
       left: 0;
@@ -17,7 +17,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      z-index: 1000;
+      z-index: 100;
     }
 
     /* 모달 창 */
@@ -29,52 +29,54 @@
       box-shadow: 0 2px 10px rgba(0,0,0,0.3);
     }
 
-    .modal button {
+    button {
       margin: 10px;
       padding: 8px 16px;
     }
+
   </style>
 </head>
 <body>
 <button id="openModalBtn">버튼 클릭</button>
 
   <script>
-    const openModalBtn = document.getElementById("openModalBtn");
-
-    openModalBtn.addEventListener("click", function () {
-      // 오버레이 생성
-      const overlay = document.createElement("div");
-      overlay.className = "modal-overlay";
-
-      // 모달 내용 생성
-      const modal = document.createElement("div");
-      modal.className = "modal";
-
-      const message = document.createElement("p");
-      message.textContent = "정말로 실행하시겠습니까?";
-
-      const confirmBtn = document.createElement("button");
-      confirmBtn.textContent = "확인";
-      confirmBtn.onclick = function () {
-        alert("확인되었습니다.");
-        document.body.removeChild(overlay); // 엘레멘트를 삭제
-      };
-
-      const cancelBtn = document.createElement("button");
-      cancelBtn.textContent = "취소";
-      cancelBtn.onclick = function () {
-        document.body.removeChild(overlay);
-      };
-
-      // 모달에 요소들 추가
-      modal.appendChild(message);
-      modal.appendChild(confirmBtn);
-      modal.appendChild(cancelBtn);
-      overlay.appendChild(modal);
-
-      // 페이지에 오버레이 추가
-      document.body.appendChild(overlay);
-    });
+  	const openModalBtn = document.getElementById('openModalBtn');
+  	openModalBtn.addEventListener('click',function() {
+  		const overlay = document.createElement('div');
+  		overlay.className = "overlay";
+  		
+  		const modal = document.createElement('div')
+  		modal.className = "modal";
+  		
+  		const message = document.createElement('p')
+  		message.innerHTML = "정말로 삭제 하시겠습니까?";
+  		
+  		const ok = document.createElement('button')
+  		ok.innerHTML = "확인";
+  		ok.className = "ok";
+  		ok.addEventListener('click', function() {
+  			alert("삭제 되었습니다")
+  			document.body.removeChild(overlay);
+  		})
+  		
+  		const cancel = document.createElement('button')
+  		cancel.innerHTML = "취소"
+  		cancel.addEventListener('click', function() {
+  			document.body.removeChild(overlay);
+  		})
+  		
+  		document.body.appendChild(overlay);
+  		overlay.appendChild(modal);
+  		modal.appendChild(message);
+  		modal.appendChild(ok);
+  		modal.appendChild(cancel);
+  	})
   </script>
+
 </body>
 </html>
+
+
+
+
+
