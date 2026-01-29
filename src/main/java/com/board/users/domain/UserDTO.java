@@ -1,4 +1,4 @@
-package com.board.menus.domain;
+package com.board.users.domain;
 
 public class UserDTO {
 	private String userid;
@@ -6,21 +6,23 @@ public class UserDTO {
 	private String username;
 	private String email;
 	private int    upoint;
+	private String memlevel;
 	private String indate;
 	
 	public UserDTO() {
 		
 	}
 	
-	public UserDTO(String userid, String passwd, String username, String email, int upoint, String indate) {
+	public UserDTO(String userid, String passwd, String username, String email, int upoint, String memlevel, String indate) {
 		this.userid = userid;
 		this.passwd = passwd;
 		this.username = username;
 		this.email = email;
 		this.upoint = upoint;
+		this.memlevel = memlevel;
 		this.indate = indate;
 	}
-
+	
 	public String getUserid() {
 		return userid;
 	}
@@ -51,6 +53,12 @@ public class UserDTO {
 	public void setUpoint(int upoint) {
 		this.upoint = upoint;
 	}
+	public String getMemlevel() {
+		return memlevel;
+	}
+	public void setMemlevel(String memlevel) {
+		this.memlevel = memlevel;
+	}
 	public String getIndate() {
 		return indate;
 	}
@@ -60,8 +68,10 @@ public class UserDTO {
 
 	@Override
 	public String toString() {
-		return "UserDTO [user_id=" + userid + ", passwd=" + passwd + ", username=" + username + ", email=" + email
-				+ ", upoint=" + upoint + ", indate=" + indate + "]";
-	}	
+		return "UserDTO [userid=" + userid + ", passwd=" + passwd + ", username=" + username + ", email=" + email
+				+ ", upoint=" + upoint + ", memlevel=" + memlevel + ", indate=" + indate + "]";
+	}
+
+
 	
 }

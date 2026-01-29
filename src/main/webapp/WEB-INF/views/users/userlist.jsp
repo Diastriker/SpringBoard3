@@ -32,20 +32,43 @@
 	}
 	*/
 	
+	.overlay {
+	 position: fixed;
+	 top: 0;
+	 left: 0;
+	 width: 100%;
+	 height: 100%;
+	 background: rgba(0, 0, 0, 0.5); /* 투명도를 더하는 스타일(아주 유용한듯) */
+	 display: flex;
+	 justify-content: center;
+	 align-items: center;
+}
+
+	.modal {
+	  background: white;
+	  padding: 20px;
+	  border-radius: 8px;
+	  text-align: center;
+	}
+	
+	button {
+	  margin: 10px;
+	  padding: 8px 16px;
+	}
+	
 </style>
 
 </head>
 <body>
 	<main>
 		<h2>유저 목록</h2>
-		<a href="/Users/Check">체크</a>
 		<table>
 			<tr>
 				<td>User_id</td>
 				<td>Passwd</td>
 				<td>User_Name</td>
 				<td>Email</td>
-				<td>Upoint</td>
+				<td>등급</td>
 				<td>Indate</td>
 				<td>삭제</td>
 				<td>수정</td>
@@ -54,7 +77,6 @@
 			<tr>
 				<td colspan="8">
 					<a href="/Users/WriteForm">새 유저 추가</a>
-					<a href="/Users/WriteForm2?menu_name=${menu_name}">새 유저 추가2</a>
 				</td>
 			</tr>
 			
@@ -65,15 +87,58 @@
 				<td>${ user.passwd }</td> 
 				<td>${ user.username }</td> 
 				<td>${ user.email }</td> 
-				<td>${ user.upoint }</td> 
+				<td>${ user.memlevel }</td> 
 				<td>${ user.indate }</td>  
 
-				<td><a href="/Users/Delete?userid=${ user.userid }">삭제</a></td>
+				<td><a href="/Users/Delete?userid=${ user.userid }" class="delete">삭제</a></td>
 				<td><a href="/Users/UpdateForm?userid=${ user.userid }" >수정</a></td>
 			</tr>
 			</c:forEach>
 		</table>
 	</main>
-	
+		<script>
+			const delBtns = document.querySelectorAll('.delete')
+			delBtns.forEach(btns => {
+				btns.addEventListener('click', function(e) {
+					e.preventDefault(); // 기존 기능 실행취소
+					
+					const overlay = document.createElement('div');
+					overlay.className= "overlay";
+					
+					const modal = document.createElement('div');
+					modal.className = "modal";
+					
+					const message = document.createElement('p')
+					message.innerHTML = "정말로 삭제 하시겠습니까?";
+					
+					const check = document.createElement('button')
+					check.innerHTML = "확인";
+					check.addEventListener('click', function() {
+						alert("삭제성공")
+						document.body.removeChild(overlay);
+						window.location.href = btns.href; // 다시 기존기능 실행가능
+					})
+					
+					const cancel = document.createElement('button')
+					cancel.innerHTML = "취소";
+					cancel.addEventListener('click', function() {
+						document.body.removeChild(overlay);
+					})
+					
+					document.body.appendChild(overlay);
+					overlay.appendChild(modal);
+					modal.appendChild(message);
+					modal.appendChild(check);
+					modal.appendChild(cancel);
+				})
+			})
+
+			
+		</script>
 </body>
 </html>
+
+
+
+
+

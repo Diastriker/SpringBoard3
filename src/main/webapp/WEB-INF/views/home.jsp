@@ -15,6 +15,9 @@
 	   <h2>Home</h2>
 	   <a href="/test">Test</a>
 	   <hr>
+	   <a href="/Menus/List">메뉴 목록</a><br>
+	   <a href="/Menus/WriteForm">메뉴 추가</a><br>
+	   <hr>
 	   <a href="/Users/List">유저 목록</a><br>
 	   <a href="/Users/WriteForm">유저 추가</a><br>
    </main>
